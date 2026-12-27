@@ -1,10 +1,10 @@
 {
   "taranan_dosya": "sahte_bulut.json",
-  "toplam_bulgu": 6,
+  "toplam_bulgu": 7,
   "severity_ozeti": {
     "Critical": 2,
     "High": 2,
-    "Medium": 1,
+    "Medium": 2,
     "Low": 1
   },
   "kvkk_riskli_bulgu": 2,
@@ -47,6 +47,14 @@
       "severity": "Medium",
       "aciklama": "Bucket internetteki herkese açık.",
       "oneri": "Herkese açık erişimi kapatın, yalnızca gerekli kullanıcılara izin verin.",
+      "kvkk_riski": false
+    },
+    {
+      "kural": "ZAYIF_PAROLA",
+      "kaynak": "parola_politikasi",
+      "severity": "Medium",
+      "aciklama": "En az uzunluk 6, özel karakter zorunlu: False.",
+      "oneri": "En az 12 karakter ve özel karakter zorunlu olsun.",
       "kvkk_riski": false
     },
     {

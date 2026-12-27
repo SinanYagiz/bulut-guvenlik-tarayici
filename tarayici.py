@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+MIN_PAROLA_UZUNLUGU = 12
 SEVERITY_SIRASI = ["Critical", "High", "Medium", "Low"]
 
 
@@ -60,7 +61,21 @@ def disk_kontrol(config):
     return bulgular
 
 
-KURALLAR = [bucket_kontrol, mfa_kontrol, disk_kontrol]
+def parola_kontrol(config):
+    """Kural 4: Parola politikası yeterince güçlü olmalı."""
+    politika = config["parola_politikasi"]
+    kisa = politika["min_uzunluk"] < MIN_PAROLA_UZUNLUGU
+    if kisa or not politika["ozel_karakter_zorunlu"]:
+        return [bulgu_olustur(
+            "ZAYIF_PAROLA", "parola_politikasi", "Medium",
+            f"En az uzunluk {politika['min_uzunluk']}, "
+            f"özel karakter zorunlu: {politika['ozel_karakter_zorunlu']}.",
+            f"En az {MIN_PAROLA_UZUNLUGU} karakter ve özel karakter zorunlu olsun.",
+            False)]
+    return []
+
+
+KURALLAR = [bucket_kontrol, mfa_kontrol, disk_kontrol, parola_kontrol]
 
 
 def tara(config):
