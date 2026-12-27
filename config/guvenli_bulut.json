@@ -1,0 +1,13 @@
+{
+  "aciklama": "SAHTE yapilandirma. Tum ayarlar guvenli, tarayici bulgu uretmemeli.",
+  "bucketlar": [
+    {"ad": "musteri-belgeleri", "herkese_acik": false, "kisisel_veri": true}
+  ],
+  "kullanicilar": [
+    {"ad": "ornek-yonetici", "rol": "admin", "mfa": true, "izinler": ["kullanici:yonet", "bucket:oku"]}
+  ],
+  "diskler": [
+    {"ad": "veritabani-diski", "sifreli": true, "kisisel_veri": true}
+  ],
+  "parola_politikasi": {"min_uzunluk": 12, "ozel_karakter_zorunlu": true}
+}

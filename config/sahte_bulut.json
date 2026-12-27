@@ -1,0 +1,19 @@
+{
+  "aciklama": "SAHTE yapilandirma. Gercek bir bulut hesabina ait degildir.",
+  "bucketlar": [
+    {"ad": "musteri-belgeleri", "herkese_acik": true, "kisisel_veri": true},
+    {"ad": "site-gorselleri", "herkese_acik": true, "kisisel_veri": false},
+    {"ad": "sirket-ici-raporlar", "herkese_acik": false, "kisisel_veri": false}
+  ],
+  "kullanicilar": [
+    {"ad": "ornek-yonetici", "rol": "admin", "mfa": false, "izinler": ["*"]},
+    {"ad": "ornek-gelistirici", "rol": "gelistirici", "mfa": false, "izinler": ["bucket:oku", "bucket:yaz"]},
+    {"ad": "ornek-muhasebe", "rol": "muhasebe", "mfa": true, "izinler": ["rapor:oku"]}
+  ],
+  "diskler": [
+    {"ad": "veritabani-diski", "sifreli": false, "kisisel_veri": true},
+    {"ad": "test-diski", "sifreli": false, "kisisel_veri": false},
+    {"ad": "yedek-diski", "sifreli": true, "kisisel_veri": true}
+  ],
+  "parola_politikasi": {"min_uzunluk": 6, "ozel_karakter_zorunlu": false}
+}
