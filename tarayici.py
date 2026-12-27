@@ -114,6 +114,21 @@ def rapor_olustur(dosya_adi, bulgular):
     }
 
 
+def kvkk_yorumu(bulgular):
+    """Kişisel veri riski taşıyan bulgulardan bir paragraf üretir."""
+    riskliler = [b for b in bulgular if b["kvkk_riski"]]
+    if not riskliler:
+        return "Kişisel veri riski taşıyan bulgu yok."
+    liste = ", ".join(f"{b['kaynak']} ({b['kural']}, {b['severity']})" for b in riskliler)
+    return (
+        f"Taramadaki {len(bulgular)} bulgunun {len(riskliler)} tanesi kişisel veri riski taşıyor: "
+        f"{liste}. Bu açıklar kişisel verilerin yetkisiz kişilerce görülmesine yol açabilir. "
+        "6698 sayılı KVKK'nın 12. maddesi, veri sorumlusunun kişisel verilere hukuka aykırı "
+        "erişimi önlemek için gerekli teknik ve idari tedbirleri almasını ister. "
+        "Bu yüzden önce bu bulgular düzeltilmelidir."
+    )
+
+
 def main():
     girdi = Path(sys.argv[1] if len(sys.argv) > 1 else "config/sahte_bulut.json")
     config = json.loads(girdi.read_text(encoding="utf-8"))
@@ -122,6 +137,8 @@ def main():
     cikti = Path("outputs") / f"rapor_{girdi.stem}.json"
     cikti.parent.mkdir(exist_ok=True)
     cikti.write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
+    yorum = Path("outputs") / f"kvkk_{girdi.stem}.md"
+    yorum.write_text("# KVKK Yorumu\n\n" + kvkk_yorumu(rapor["bulgular"]) + "\n", encoding="utf-8")
 
     for b in rapor["bulgular"]:
         print(f"[{b['severity']}] {b['kural']} - {b['kaynak']}")
