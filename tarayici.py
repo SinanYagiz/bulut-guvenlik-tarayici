@@ -46,7 +46,21 @@ def mfa_kontrol(config):
     return bulgular
 
 
-KURALLAR = [bucket_kontrol, mfa_kontrol]
+def disk_kontrol(config):
+    """Kural 3: Diskler şifreli olmalı."""
+    bulgular = []
+    for disk in config["diskler"]:
+        if not disk["sifreli"]:
+            severity = "High" if disk["kisisel_veri"] else "Low"
+            bulgular.append(bulgu_olustur(
+                "SIFRESIZ_DISK", disk["ad"], severity,
+                "Diskteki veri şifrelenmeden saklanıyor.",
+                "Disk şifrelemesini açın.",
+                disk["kisisel_veri"]))
+    return bulgular
+
+
+KURALLAR = [bucket_kontrol, mfa_kontrol, disk_kontrol]
 
 
 def tara(config):
