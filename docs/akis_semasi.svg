@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1010" viewBox="0 0 880 1010" font-family="Segoe UI, Arial, sans-serif" fill="#111"><defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#333"/></marker></defs><rect width="880" height="1010" fill="#fff"/><rect x="265.0" y="28.0" width="150" height="44" rx="22" fill="#eee" stroke="#27446b" stroke-width="2"/>
+<text x="340" y="56" font-size="17" text-anchor="middle">Başla</text>
+<polygon points="160.0,108.0 540.0,108.0 520.0,162.0 140.0,162.0" fill="#e6f5ea" stroke="#2c6b3f" stroke-width="2"/>
+<text x="340" y="141" font-size="17" text-anchor="middle">Yapılandırma dosyasını oku (JSON)</text>
+<rect x="160.0" y="205.0" width="360" height="60" rx="4" fill="#e8f0fb" stroke="#27446b" stroke-width="2"/>
+<text x="340" y="230" font-size="17" text-anchor="middle">Sıradaki kuralı çalıştır</text>
+<text x="340" y="252" font-size="17" text-anchor="middle">(bucket, MFA, disk, parola, yetki)</text>
+<polygon points="340,300.0 465.0,350 340,400.0 215.0,350" fill="#fff4d6" stroke="#8a6100" stroke-width="2"/>
+<text x="340" y="356" font-size="17" text-anchor="middle">Açık var mı?</text>
+<rect x="565.0" y="312.0" width="270" height="76" rx="4" fill="#e8f0fb" stroke="#27446b" stroke-width="2"/>
+<text x="700" y="345" font-size="17" text-anchor="middle">Bulgu ekle: severity,</text>
+<text x="700" y="367" font-size="17" text-anchor="middle">öneri, KVKK riski</text>
+<polygon points="340,440.0 465.0,490 340,540.0 215.0,490" fill="#fff4d6" stroke="#8a6100" stroke-width="2"/>
+<text x="340" y="485" font-size="17" text-anchor="middle">Başka kural</text>
+<text x="340" y="507" font-size="17" text-anchor="middle">var mı?</text>
+<rect x="160.0" y="580.0" width="360" height="50" rx="4" fill="#e8f0fb" stroke="#27446b" stroke-width="2"/>
+<text x="340" y="611" font-size="17" text-anchor="middle">Bulguları severity sırasına diz</text>
+<rect x="160.0" y="670.0" width="360" height="50" rx="4" fill="#e8f0fb" stroke="#27446b" stroke-width="2"/>
+<text x="340" y="701" font-size="17" text-anchor="middle">Özet sayıları hesapla</text>
+<polygon points="140.0,760.0 560.0,760.0 540.0,820.0 120.0,820.0" fill="#e6f5ea" stroke="#2c6b3f" stroke-width="2"/>
+<text x="340" y="785" font-size="17" text-anchor="middle">outputs/ klasörüne yaz:</text>
+<text x="340" y="807" font-size="17" text-anchor="middle">rapor (JSON) ve KVKK yorumu (MD)</text>
+<polygon points="160.0,860.0 540.0,860.0 520.0,910.0 140.0,910.0" fill="#e6f5ea" stroke="#2c6b3f" stroke-width="2"/>
+<text x="340" y="891" font-size="17" text-anchor="middle">Bulguları ekrana yazdır</text>
+<rect x="265.0" y="948.0" width="150" height="44" rx="22" fill="#eee" stroke="#27446b" stroke-width="2"/>
+<text x="340" y="976" font-size="17" text-anchor="middle">Bitir</text>
+<polyline points="340,72 340,106" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="340,162 340,203" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="340,265 340,298" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="465,350 563,350" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<text x="480" y="340" font-size="16" font-weight="bold">Evet</text>
+<polyline points="340,400 340,438" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<text x="350" y="424" font-size="16" font-weight="bold">Hayır</text>
+<polyline points="700,388 700,490 467,490" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="215,490 90,490 90,235 158,235" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<text x="150" y="480" font-size="16" font-weight="bold">Evet</text>
+<polyline points="340,540 340,578" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<text x="350" y="564" font-size="16" font-weight="bold">Hayır</text>
+<polyline points="340,630 340,668" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="340,720 340,758" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="340,820 340,858" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="340,910 340,946" fill="none" stroke="#333" stroke-width="2" marker-end="url(#m)"/></svg>
