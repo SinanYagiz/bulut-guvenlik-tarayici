@@ -4,7 +4,7 @@
 <text x="340" y="141" font-size="17" text-anchor="middle">Yapılandırma dosyasını oku (JSON)</text>
 <rect x="160.0" y="205.0" width="360" height="60" rx="4" fill="#e8f0fb" stroke="#27446b" stroke-width="2"/>
 <text x="340" y="230" font-size="17" text-anchor="middle">Sıradaki kuralı çalıştır</text>
-<text x="340" y="252" font-size="17" text-anchor="middle">(bucket, MFA, disk, parola, yetki)</text>
+<text x="340" y="252" font-size="17" text-anchor="middle">(bucket, MFA, disk, parola, yetki, yedek)</text>
 <polygon points="340,300.0 465.0,350 340,400.0 215.0,350" fill="#fff4d6" stroke="#8a6100" stroke-width="2"/>
 <text x="340" y="356" font-size="17" text-anchor="middle">Açık var mı?</text>
 <rect x="565.0" y="312.0" width="270" height="76" rx="4" fill="#e8f0fb" stroke="#27446b" stroke-width="2"/>

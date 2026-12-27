@@ -89,7 +89,22 @@ def yetki_kontrol(config):
     return bulgular
 
 
-KURALLAR = [bucket_kontrol, mfa_kontrol, disk_kontrol, parola_kontrol, yetki_kontrol]
+def yedek_kontrol(config):
+    """Kural 6: Disklerin yedeği alınmalı."""
+    bulgular = []
+    for disk in config["diskler"]:
+        if not disk["yedekleme"]:
+            severity = "High" if disk["kisisel_veri"] else "Low"
+            bulgular.append(bulgu_olustur(
+                "YEDEK_YOK", disk["ad"], severity,
+                "Diskin yedeği alınmıyor, arıza olursa veri kaybolur.",
+                "Otomatik yedeklemeyi açın.",
+                disk["kisisel_veri"]))
+    return bulgular
+
+
+KURALLAR = [bucket_kontrol, mfa_kontrol, disk_kontrol,
+            parola_kontrol, yetki_kontrol, yedek_kontrol]
 
 
 def tara(config):
@@ -122,9 +137,9 @@ def kvkk_yorumu(bulgular):
     liste = ", ".join(f"{b['kaynak']} ({b['kural']}, {b['severity']})" for b in riskliler)
     return (
         f"Taramadaki {len(bulgular)} bulgunun {len(riskliler)} tanesi kişisel veri riski taşıyor: "
-        f"{liste}. Bu açıklar kişisel verilerin yetkisiz kişilerce görülmesine yol açabilir. "
+        f"{liste}. Bu açıklar kişisel verilerin yetkisiz kişilerce görülmesine veya kaybolmasına yol açabilir. "
         "6698 sayılı KVKK'nın 12. maddesi, veri sorumlusunun kişisel verilere hukuka aykırı "
-        "erişimi önlemek için gerekli teknik ve idari tedbirleri almasını ister. "
+        "erişimi önlemek ve verileri korumak için gerekli teknik ve idari tedbirleri almasını ister. "
         "Bu yüzden önce bu bulgular düzeltilmelidir."
     )
 

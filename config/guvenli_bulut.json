@@ -7,7 +7,7 @@
     {"ad": "ornek-yonetici", "rol": "admin", "mfa": true, "izinler": ["kullanici:yonet", "bucket:oku"]}
   ],
   "diskler": [
-    {"ad": "veritabani-diski", "sifreli": true, "kisisel_veri": true}
+    {"ad": "veritabani-diski", "sifreli": true, "yedekleme": true, "kisisel_veri": true}
   ],
   "parola_politikasi": {"min_uzunluk": 12, "ozel_karakter_zorunlu": true}
 }

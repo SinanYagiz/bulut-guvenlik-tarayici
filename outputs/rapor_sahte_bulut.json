@@ -1,13 +1,13 @@
 {
   "taranan_dosya": "sahte_bulut.json",
-  "toplam_bulgu": 8,
+  "toplam_bulgu": 10,
   "severity_ozeti": {
     "Critical": 2,
-    "High": 3,
+    "High": 4,
     "Medium": 2,
-    "Low": 1
+    "Low": 2
   },
-  "kvkk_riskli_bulgu": 3,
+  "kvkk_riskli_bulgu": 4,
   "bulgular": [
     {
       "kural": "ACIK_BUCKET",
@@ -50,6 +50,14 @@
       "kvkk_riski": true
     },
     {
+      "kural": "YEDEK_YOK",
+      "kaynak": "veritabani-diski",
+      "severity": "High",
+      "aciklama": "Diskin yedeği alınmıyor, arıza olursa veri kaybolur.",
+      "oneri": "Otomatik yedeklemeyi açın.",
+      "kvkk_riski": true
+    },
+    {
       "kural": "ACIK_BUCKET",
       "kaynak": "site-gorselleri",
       "severity": "Medium",
@@ -71,6 +79,14 @@
       "severity": "Low",
       "aciklama": "Diskteki veri şifrelenmeden saklanıyor.",
       "oneri": "Disk şifrelemesini açın.",
+      "kvkk_riski": false
+    },
+    {
+      "kural": "YEDEK_YOK",
+      "kaynak": "test-diski",
+      "severity": "Low",
+      "aciklama": "Diskin yedeği alınmıyor, arıza olursa veri kaybolur.",
+      "oneri": "Otomatik yedeklemeyi açın.",
       "kvkk_riski": false
     }
   ]
