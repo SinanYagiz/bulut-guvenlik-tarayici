@@ -1,13 +1,13 @@
 {
   "taranan_dosya": "sahte_bulut.json",
-  "toplam_bulgu": 7,
+  "toplam_bulgu": 8,
   "severity_ozeti": {
     "Critical": 2,
-    "High": 2,
+    "High": 3,
     "Medium": 2,
     "Low": 1
   },
-  "kvkk_riskli_bulgu": 2,
+  "kvkk_riskli_bulgu": 3,
   "bulgular": [
     {
       "kural": "ACIK_BUCKET",
@@ -39,6 +39,14 @@
       "severity": "High",
       "aciklama": "Diskteki veri şifrelenmeden saklanıyor.",
       "oneri": "Disk şifrelemesini açın.",
+      "kvkk_riski": true
+    },
+    {
+      "kural": "GENIS_YETKI",
+      "kaynak": "ornek-yonetici",
+      "severity": "High",
+      "aciklama": "Kullanıcının bütün kaynaklarda sınırsız yetkisi var.",
+      "oneri": "En az yetki ilkesini uygulayın, yalnızca gereken izinleri verin.",
       "kvkk_riski": true
     },
     {

@@ -75,7 +75,21 @@ def parola_kontrol(config):
     return []
 
 
-KURALLAR = [bucket_kontrol, mfa_kontrol, disk_kontrol, parola_kontrol]
+def yetki_kontrol(config):
+    """Kural 5: Kimseye sınırsız yetki ("*") verilmemeli."""
+    bulgular = []
+    for kullanici in config["kullanicilar"]:
+        if "*" in kullanici["izinler"]:
+            # Sınırsız yetki, kişisel veri içeren kaynaklara erişimi de kapsar.
+            bulgular.append(bulgu_olustur(
+                "GENIS_YETKI", kullanici["ad"], "High",
+                "Kullanıcının bütün kaynaklarda sınırsız yetkisi var.",
+                "En az yetki ilkesini uygulayın, yalnızca gereken izinleri verin.",
+                True))
+    return bulgular
+
+
+KURALLAR = [bucket_kontrol, mfa_kontrol, disk_kontrol, parola_kontrol, yetki_kontrol]
 
 
 def tara(config):
