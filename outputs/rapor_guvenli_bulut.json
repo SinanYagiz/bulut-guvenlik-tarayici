@@ -1,0 +1,12 @@
+{
+  "taranan_dosya": "guvenli_bulut.json",
+  "toplam_bulgu": 0,
+  "severity_ozeti": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Low": 0
+  },
+  "kvkk_riskli_bulgu": 0,
+  "bulgular": []
+}

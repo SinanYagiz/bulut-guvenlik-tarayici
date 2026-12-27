@@ -1,0 +1,75 @@
+"""Sahte bulut yapılandırma dosyasındaki güvenlik açıklarını bulur."""
+import json
+import sys
+from pathlib import Path
+
+SEVERITY_SIRASI = ["Critical", "High", "Medium", "Low"]
+
+
+def bulgu_olustur(kural, kaynak, severity, aciklama, oneri, kvkk_riski):
+    return {
+        "kural": kural,
+        "kaynak": kaynak,
+        "severity": severity,
+        "aciklama": aciklama,
+        "oneri": oneri,
+        "kvkk_riski": kvkk_riski,
+    }
+
+
+def bucket_kontrol(config):
+    """Kural 1: Bucket herkese açık olmamalı."""
+    bulgular = []
+    for bucket in config["bucketlar"]:
+        if bucket["herkese_acik"]:
+            # Kişisel veri varsa açık daha tehlikelidir.
+            severity = "Critical" if bucket["kisisel_veri"] else "Medium"
+            bulgular.append(bulgu_olustur(
+                "ACIK_BUCKET", bucket["ad"], severity,
+                "Bucket internetteki herkese açık.",
+                "Herkese açık erişimi kapatın, yalnızca gerekli kullanıcılara izin verin.",
+                bucket["kisisel_veri"]))
+    return bulgular
+
+
+KURALLAR = [bucket_kontrol]
+
+
+def tara(config):
+    """Bütün kuralları çalıştırır, bulguları en ciddiden başlayarak sıralar."""
+    bulgular = []
+    for kural in KURALLAR:
+        bulgular.extend(kural(config))
+    bulgular.sort(key=lambda b: SEVERITY_SIRASI.index(b["severity"]))
+    return bulgular
+
+
+def rapor_olustur(dosya_adi, bulgular):
+    ozet = {s: 0 for s in SEVERITY_SIRASI}
+    for bulgu in bulgular:
+        ozet[bulgu["severity"]] += 1
+    return {
+        "taranan_dosya": dosya_adi,
+        "toplam_bulgu": len(bulgular),
+        "severity_ozeti": ozet,
+        "kvkk_riskli_bulgu": sum(b["kvkk_riski"] for b in bulgular),
+        "bulgular": bulgular,
+    }
+
+
+def main():
+    girdi = Path(sys.argv[1] if len(sys.argv) > 1 else "config/sahte_bulut.json")
+    config = json.loads(girdi.read_text(encoding="utf-8"))
+    rapor = rapor_olustur(girdi.name, tara(config))
+
+    cikti = Path("outputs") / f"rapor_{girdi.stem}.json"
+    cikti.parent.mkdir(exist_ok=True)
+    cikti.write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    for b in rapor["bulgular"]:
+        print(f"[{b['severity']}] {b['kural']} - {b['kaynak']}")
+    print(f"Toplam {rapor['toplam_bulgu']} bulgu. Rapor: {cikti}")
+
+
+if __name__ == "__main__":
+    main()
