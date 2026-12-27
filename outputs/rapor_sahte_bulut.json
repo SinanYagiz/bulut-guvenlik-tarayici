@@ -1,9 +1,9 @@
 {
   "taranan_dosya": "sahte_bulut.json",
-  "toplam_bulgu": 2,
+  "toplam_bulgu": 4,
   "severity_ozeti": {
-    "Critical": 1,
-    "High": 0,
+    "Critical": 2,
+    "High": 1,
     "Medium": 1,
     "Low": 0
   },
@@ -16,6 +16,22 @@
       "aciklama": "Bucket internetteki herkese açık.",
       "oneri": "Herkese açık erişimi kapatın, yalnızca gerekli kullanıcılara izin verin.",
       "kvkk_riski": true
+    },
+    {
+      "kural": "MFA_KAPALI",
+      "kaynak": "ornek-yonetici",
+      "severity": "Critical",
+      "aciklama": "Kullanıcı yalnızca parola ile giriş yapıyor.",
+      "oneri": "Çok faktörlü kimlik doğrulamayı (MFA) zorunlu yapın.",
+      "kvkk_riski": false
+    },
+    {
+      "kural": "MFA_KAPALI",
+      "kaynak": "ornek-gelistirici",
+      "severity": "High",
+      "aciklama": "Kullanıcı yalnızca parola ile giriş yapıyor.",
+      "oneri": "Çok faktörlü kimlik doğrulamayı (MFA) zorunlu yapın.",
+      "kvkk_riski": false
     },
     {
       "kural": "ACIK_BUCKET",

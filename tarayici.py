@@ -32,7 +32,21 @@ def bucket_kontrol(config):
     return bulgular
 
 
-KURALLAR = [bucket_kontrol]
+def mfa_kontrol(config):
+    """Kural 2: Her kullanıcıda MFA açık olmalı."""
+    bulgular = []
+    for kullanici in config["kullanicilar"]:
+        if not kullanici["mfa"]:
+            severity = "Critical" if kullanici["rol"] == "admin" else "High"
+            bulgular.append(bulgu_olustur(
+                "MFA_KAPALI", kullanici["ad"], severity,
+                "Kullanıcı yalnızca parola ile giriş yapıyor.",
+                "Çok faktörlü kimlik doğrulamayı (MFA) zorunlu yapın.",
+                False))
+    return bulgular
+
+
+KURALLAR = [bucket_kontrol, mfa_kontrol]
 
 
 def tara(config):
